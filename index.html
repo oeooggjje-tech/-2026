@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>حاسبة الدخول الوزاري - التقرير الشامل</title>
+    
+    <!-- خط تجول -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة الأيقونات Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 900: '#134e4a' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            /* خلفية فخمة داكنة */
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,15%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,20%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,20%,1) 0, transparent 50%);
+            background-attachment: fixed;
+            background-size: 100% 100vh;
+            background-repeat: no-repeat;
+        }
+
+        /* إخفاء أسهم الأرقام */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+        
+        /* تأثيرات الظهور */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* البطاقات الزجاجية الحديثة */
+        .modern-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .modern-card:focus-within {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        /* المدخلات الململمة */
+        .compact-input {
+            width: 100%;
+            background: #f1f5f9;
+            border: 1px solid transparent;
+            border-radius: 0.75rem;
+            padding: 0.6rem 0.5rem;
+            font-size: 1rem;
+            font-weight: 800;
+            text-align: center;
+            color: #1e293b;
+            transition: all 0.2s;
+        }
+        .compact-input:focus {
+            background: #ffffff;
+            border-color: currentColor;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(currentColor, 0.15);
+        }
+
+        /* تخصيص السكرول بار للتقرير */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen relative pb-24 selection:bg-brand-100 selection:text-brand-900">
+
+    <div class="relative z-10 max-w-xl mx-auto px-4 pt-6">
+        
+        <!-- الترويسة الأنيقة -->
+        <header class="text-center mb-6 fade-in">
+            <h1 class="text-3xl font-black text-white mb-2 tracking-tight flex items-center justify-center gap-2 drop-shadow-lg">
+                <i class="ph-fill ph-student text-4xl text-brand-400"></i>
+                الدخول الوزاري
+            </h1>
+            <p class="text-slate-300 font-medium text-sm">احسب سعيك واعرف موقفك بتقرير مفصل</p>
+        </header>
+
+        <!-- ملاحظة السعي (واضحة ومباشرة) -->
+        <div class="modern-card rounded-[1.25rem] p-4 mb-6 fade-in border-r-4 border-r-brand-500" style="animation-delay: 0.1s;">
+            <div class="flex items-start gap-3">
+                <i class="ph-fill ph-info text-2xl text-brand-500 shrink-0 mt-0.5"></i>
+                <div>
+                    <h3 class="font-bold text-sm text-slate-800 mb-1">كيف يتم الحساب؟</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed font-bold">
+                        السعي السنوي = (الفصل الأول + نصف السنة + الفصل الثاني) ÷ 3.
+                        <br>
+                        • <span class="text-emerald-600">النجاح من 50</span>.
+                        <br>
+                        • <span class="text-amber-600">قرار الـ 10 درجات:</span> السعي من 40 فما فوق يعتبر ناجحاً بالقرار.
+                        <br>
+                        • <span class="text-red-600">شرط الدخول:</span> الرسوب بـ 3 مواد كحد أقصى.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التبديل (Tabs) -->
+        <div class="bg-white/10 backdrop-blur-md p-1.5 rounded-[1.25rem] flex shadow-inner mb-6 fade-in" style="animation-delay: 0.2s;">
+            <button onclick="switchTab('tab1')" id="btn-tab1" class="flex-1 py-3.5 px-2 rounded-2xl text-sm font-bold flex justify-center items-center gap-2 transition-all duration-300 bg-white text-slate-900 shadow-md">
+                <i class="ph-bold ph-calculator text-xl text-brand-600"></i> ماذا أحتاج؟
+            </button>
+            <button onclick="switchTab('tab2')" id="btn-tab2" class="flex-1 py-3.5 px-2 rounded-2xl text-sm font-bold flex justify-center items-center gap-2 transition-all duration-300 text-white hover:bg-white/10">
+                <i class="ph-bold ph-file-text text-xl"></i> التقرير النهائي
+            </button>
+        </div>
+
+        <!-- الحاوية الأولى: حساب ماذا يحتاج -->
+        <div id="tab1-content" class="space-y-3">
+            <!-- البطاقات تتولد هنا -->
+        </div>
+
+        <!-- الحاوية الثانية: التقرير النهائي -->
+        <div id="tab2-content" class="space-y-3 hidden">
+            <!-- البطاقات تتولد هنا -->
+            
+            <div class="pt-5 pb-8 fade-in" style="animation-delay: 0.5s;">
+                <button onclick="calculateFinal()" class="w-full bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-bold text-lg py-4 rounded-2xl shadow-xl shadow-brand-500/30 transition-all flex justify-center items-center gap-2 active:scale-[0.98]">
+                    <i class="ph-fill ph-file-magnifying-glass text-2xl"></i>
+                    إصدار التقرير النهائي
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- نافذة التقرير المنبثقة (Report Modal) -->
+    <div id="result-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        
+        <div class="bg-white w-full max-w-md rounded-[2rem] shadow-2xl relative z-10 overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="modal-content">
+            
+            <!-- رأس التقرير (يتغير لونه حسب النتيجة) -->
+            <div id="modal-header" class="pt-8 pb-6 px-6 text-center shrink-0">
+                <div id="modal-icon-container" class="w-20 h-20 mx-auto rounded-[2rem] flex items-center justify-center mb-4 rotate-3 shadow-lg">
+                    <i id="modal-icon" class="text-4xl"></i>
+                </div>
+                <h2 class="text-2xl font-black text-slate-800 mb-1">تقرير الدخول الوزاري</h2>
+                <div id="modal-status-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold mt-2 border"></div>
+            </div>
+
+            <!-- تفاصيل التقرير (قائمة المواد) -->
+            <div class="px-6 pb-6 overflow-y-auto custom-scrollbar flex-1">
+                <h3 class="text-xs font-bold text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                    <i class="ph-bold ph-list-dashes"></i> تفصيل الدرجات (السعي)
+                </h3>
+                
+                <!-- القائمة تتولد هنا -->
+                <div id="report-list" class="space-y-2"></div>
+
+                <button onclick="closeModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 rounded-xl transition-colors mt-6 text-sm flex justify-center items-center gap-2">
+                    <i class="ph-bold ph-x"></i> إغلاق التقرير
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تعريف المواد
+        const subjects = [
+            { id: 'islamic', name: 'التربية الإسلامية', icon: 'mosque', colorHex: '#10b981', classes: { bg: 'bg-emerald-50', text: 'text-emerald-600' } },
+            { id: 'arabic', name: 'اللغة العربية', icon: 'text-aa', colorHex: '#3b82f6', classes: { bg: 'bg-blue-50', text: 'text-blue-600' } },
+            { id: 'english', name: 'اللغة الإنكليزية', icon: 'translate', colorHex: '#6366f1', classes: { bg: 'bg-indigo-50', text: 'text-indigo-600' } },
+            { id: 'math', name: 'الرياضيات', icon: 'function', colorHex: '#8b5cf6', classes: { bg: 'bg-violet-50', text: 'text-violet-600' } },
+            { id: 'biology', name: 'الأحياء', icon: 'dna', colorHex: '#84cc16', classes: { bg: 'bg-lime-50', text: 'text-lime-600' } },
+            { id: 'chemistry', name: 'الكيمياء', icon: 'flask', colorHex: '#f97316', classes: { bg: 'bg-orange-50', text: 'text-orange-600' } },
+            { id: 'physics', name: 'الفيزياء', icon: 'atom', colorHex: '#ef4444', classes: { bg: 'bg-red-50', text: 'text-red-600' } },
+        ];
+
+        const gradesData = {};
+        subjects.forEach(sub => gradesData[sub.id] = { t1: '', my: '', t2: '' });
+
+        // التبديل بين الشاشات
+        function switchTab(tabId) {
+            const tab1 = document.getElementById('tab1-content');
+            const tab2 = document.getElementById('tab2-content');
+            const btn1 = document.getElementById('btn-tab1');
+            const btn2 = document.getElementById('btn-tab2');
+
+            const activeBtn = "bg-white text-slate-900 shadow-md";
+            const inactiveBtn = "text-white hover:bg-white/10 bg-transparent shadow-none";
+
+            if (tabId === 'tab1') {
+                tab1.classList.remove('hidden'); tab2.classList.add('hidden');
+                btn1.className = `flex-1 py-3.5 px-2 rounded-2xl text-sm font-bold flex justify-center items-center gap-2 transition-all duration-300 ${activeBtn}`;
+                btn2.className = `flex-1 py-3.5 px-2 rounded-2xl text-sm font-bold flex justify-center items-center gap-2 transition-all duration-300 ${inactiveBtn}`;
+            } else {
+                tab1.classList.add('hidden'); tab2.classList.remove('hidden');
+                btn2.className = `flex-1 py-3.5 px-2 rounded-2xl text-sm font-bold flex justify-center items-center gap-2 transition-all duration-300 ${activeBtn}`;
+                btn1.className = `flex-1 py-3.5 px-2 rounded-2xl text-sm font-bold flex justify-center items-center gap-2 transition-all duration-300 ${inactiveBtn}`;
+            }
+        }
+
+        // معالجة الإدخال
+        function handleInput(subjectId, term, value, element) {
+            let val = parseInt(value);
+            if (isNaN(val)) val = '';
+            if (val !== '' && val > 100) val = 100;
+            if (val !== '' && val < 0) val = 0;
+
+            gradesData[subjectId][term] = val;
+            element.value = val;
+
+            // مزامنة
+            document.querySelectorAll(`.input-${subjectId}-${term}`).forEach(input => {
+                if (input !== element) input.value = val;
+            });
+
+            if (term === 't1' || term === 'my') updateTab1Result(subjectId);
+        }
+
+        // بناء الواجهة
+        function buildUI() {
+            const t1Container = document.getElementById('tab1-content');
+            const t2Container = document.getElementById('tab2-content');
+            let delay = 0.1;
+
+            subjects.forEach(sub => {
+                // --- Tab 1: بطاقة ماذا أحتاج ---
+                const c1 = document.createElement('div');
+                c1.className = `modern-card rounded-[1.25rem] p-4 fade-in`;
+                c1.style.animationDelay = `${delay}s`;
+                c1.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="flex flex-col items-center justify-center w-16 shrink-0">
+                            <div class="w-10 h-10 rounded-2xl ${sub.classes.bg} ${sub.classes.text} flex items-center justify-center mb-1">
+                                <i class="ph-fill ph-${sub.icon} text-2xl"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-700 text-center leading-tight">${sub.name}</span>
+                        </div>
+                        
+                        <div class="flex-1 grid grid-cols-2 gap-3">
+                            <div class="flex flex-col">
+                                <span class="text-[10px] font-bold text-slate-500 mb-1 text-center">الفصل الأول</span>
+                                <input type="number" class="compact-input input-${sub.id}-t1" style="color: ${sub.colorHex}"
+                                    oninput="handleInput('${sub.id}', 't1', this.value, this)">
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] font-bold text-slate-500 mb-1 text-center">نصف السنة</span>
+                                <input type="number" class="compact-input input-${sub.id}-my" style="color: ${sub.colorHex}"
+                                    oninput="handleInput('${sub.id}', 'my', this.value, this)">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="result-${sub.id}" class="hidden mt-3 rounded-xl p-3 text-[11px] sm:text-xs font-bold flex items-start gap-2 border"></div>
+                `;
+                t1Container.appendChild(c1);
+
+                // --- Tab 2: بطاقة التقرير النهائي (كلمات كاملة) ---
+                const c2 = document.createElement('div');
+                c2.className = `modern-card rounded-[1.25rem] p-3 fade-in`;
+                c2.style.animationDelay = `${delay}s`;
+                c2.innerHTML = `
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <div class="flex items-center gap-2 w-full sm:w-28 shrink-0 justify-center sm:justify-start">
+                            <div class="w-8 h-8 rounded-lg ${sub.classes.bg} ${sub.classes.text} flex items-center justify-center">
+                                <i class="ph-bold ph-${sub.icon} text-lg"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 truncate">${sub.name}</span>
+                        </div>
+                        
+                        <div class="flex-1 w-full grid grid-cols-3 gap-2">
+                            <div class="flex flex-col">
+                                <span class="text-[9px] font-bold text-slate-500 mb-1 text-center truncate">الفصل الأول</span>
+                                <input type="number" class="compact-input input-${sub.id}-t1 !text-sm !p-1.5" style="color: ${sub.colorHex}" oninput="handleInput('${sub.id}', 't1', this.value, this)">
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-[9px] font-bold text-slate-500 mb-1 text-center truncate">نصف السنة</span>
+                                <input type="number" class="compact-input input-${sub.id}-my !text-sm !p-1.5" style="color: ${sub.colorHex}" oninput="handleInput('${sub.id}', 'my', this.value, this)">
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-[9px] font-bold text-brand-600 mb-1 text-center truncate">الفصل الثاني</span>
+                                <input type="number" class="compact-input input-${sub.id}-t2 !text-sm !p-1.5 bg-brand-50 border-brand-100" style="color: ${sub.colorHex}" oninput="handleInput('${sub.id}', 't2', this.value, this)">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                t2Container.appendChild(c2);
+
+                delay += 0.05;
+            });
+        }
+
+        // المنطق الرياضي
+        function updateTab1Result(subjectId) {
+            const t1 = gradesData[subjectId].t1;
+            const my = gradesData[subjectId].my;
+            const resDiv = document.getElementById(`result-${subjectId}`);
+
+            if (t1 === '' || my === '') { resDiv.classList.add('hidden'); return; }
+
+            const sum = parseInt(t1) + parseInt(my);
+            const for50 = 150 - sum;
+            const for40 = 120 - sum;
+
+            resDiv.className = `mt-3 rounded-xl p-3 text-[11px] sm:text-xs font-bold flex items-start gap-2 border fade-in`; 
+
+            if (sum >= 150) {
+                resDiv.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-100');
+                resDiv.innerHTML = `<i class="ph-fill ph-check-circle text-xl shrink-0 mt-0.5"></i> <span class="leading-relaxed">أمان تام! أنت ناجح صافي بهذه المادة حتى لو حصلت على صفر بالفصل الثاني.</span>`;
+            } else if (sum >= 120) {
+                resDiv.classList.add('bg-green-50', 'text-green-700', 'border-green-100');
+                resDiv.innerHTML = `<i class="ph-fill ph-shield-check text-xl shrink-0 mt-0.5"></i> <span class="leading-relaxed">أمان بالقرار! حتى لو حصلت على صفر بالفصل الثاني، سعيك 40 وسيشملك قرار 10 درجات.</span>`;
+            } else if (for40 > 100) {
+                resDiv.classList.add('bg-red-50', 'text-red-700', 'border-red-100');
+                resDiv.innerHTML = `<i class="ph-fill ph-x-circle text-xl shrink-0 mt-0.5"></i> <span class="leading-relaxed">خطر! مستحيل النجاح بها رياضياً. اعتبرها من ضمن الـ 3 دروس المسموحة للرسوب.</span>`;
+            } else if (for50 > 100 && for40 <= 100) {
+                resDiv.classList.add('bg-amber-50', 'text-amber-700', 'border-amber-100');
+                resDiv.innerHTML = `<i class="ph-fill ph-warning-circle text-xl shrink-0 mt-0.5"></i> <span class="leading-relaxed">النجاح الصافي صعب، لكن يمكنك النجاح (بالقرار) إذا حصلت على <b class="text-sm mx-0.5 bg-amber-200 px-1 rounded">${for40}</b>.</span>`;
+            } else {
+                resDiv.classList.add('bg-blue-50', 'text-blue-700', 'border-blue-100');
+                resDiv.innerHTML = `<i class="ph-bold ph-target text-xl shrink-0 mt-0.5"></i> <span class="leading-relaxed">تحتاج <b class="text-sm mx-0.5 bg-blue-200 px-1 rounded">${for50}</b> للنجاح الصافي، أو <b class="text-sm mx-0.5 bg-blue-200 px-1 rounded">${for40}</b> للنجاح بقرار الـ 10.</span>`;
+            }
+        }
+
+        // إنشاء وعرض التقرير
+        function calculateFinal() {
+            let failedCount = 0;
+            let reportRows = '';
+            let incomplete = false;
+
+            subjects.forEach(sub => {
+                const g = gradesData[sub.id];
+                if (g.t1 === '' || g.my === '' || g.t2 === '') { incomplete = true; return; }
+                
+                // حساب السعي السنوي
+                const sum = parseInt(g.t1) + parseInt(g.my) + parseInt(g.t2);
+                const avg = Math.floor(sum / 3);
+                
+                let statusBadge = '';
+                let rowBg = '';
+                
+                if (avg >= 50) {
+                    // أخضر - ناجح صافي
+                    statusBadge = `<span class="bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md text-[10px] font-black flex items-center gap-1"><i class="ph-fill ph-check-circle"></i> أمان (ناجح)</span>`;
+                    rowBg = 'bg-emerald-50/30 border-emerald-100';
+                } else if (avg >= 40) {
+                    // أصفر/برتقالي - ناجح بالقرار
+                    statusBadge = `<span class="bg-amber-100 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-md text-[10px] font-black flex items-center gap-1"><i class="ph-fill ph-shield-check"></i> أمان (قرار)</span>`;
+                    rowBg = 'bg-amber-50/30 border-amber-100';
+                } else {
+                    // أحمر - راسب / خطر
+                    failedCount++;
+                    statusBadge = `<span class="bg-red-100 text-red-700 border border-red-200 px-2 py-0.5 rounded-md text-[10px] font-black flex items-center gap-1"><i class="ph-fill ph-warning"></i> خطر (راسب)</span>`;
+                    rowBg = 'bg-red-50/50 border-red-200';
+                }
+
+                reportRows += `
+                    <div class="flex justify-between items-center p-3 rounded-xl border ${rowBg} transition-colors">
+                        <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-lg bg-white flex items-center justify-center shadow-sm text-slate-500">
+                                <i class="ph-fill ph-${sub.icon} text-lg" style="color: ${sub.colorHex}"></i>
+                            </div>
+                            <span class="text-sm font-bold text-slate-800">${sub.name}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            ${statusBadge}
+                            <div class="flex flex-col items-center justify-center bg-white border border-slate-200 rounded-lg w-10 h-10 shadow-sm">
+                                <span class="text-[9px] font-bold text-slate-400 leading-none mt-1">السعي</span>
+                                <span class="text-sm font-black text-slate-800 leading-none mt-1">${avg}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (incomplete) { alert("لطفاً، أكمل إدخال درجات الفصول الثلاثة لجميع المواد لإصدار التقرير."); return; }
+
+            const modal = document.getElementById('result-modal');
+            const content = document.getElementById('modal-content');
+            const header = document.getElementById('modal-header');
+            const iconWrap = document.getElementById('modal-icon-container');
+            const icon = document.getElementById('modal-icon');
+            const statusBadge = document.getElementById('modal-status-badge');
+            const reportList = document.getElementById('report-list');
+
+            reportList.innerHTML = reportRows;
+            
+            const isEntered = failedCount <= 3;
+
+            // تنسيق رأس التقرير حسب النتيجة
+            if (isEntered) {
+                header.className = "pt-8 pb-6 px-6 text-center shrink-0 bg-gradient-to-b from-emerald-100 to-white";
+                iconWrap.className = "w-20 h-20 mx-auto rounded-[2rem] flex items-center justify-center mb-4 rotate-3 shadow-xl bg-emerald-500 text-white shadow-emerald-500/40";
+                icon.className = "ph-fill ph-certificate text-4xl";
+                
+                statusBadge.className = "inline-block px-5 py-2 rounded-xl text-sm font-black mt-2 border border-emerald-200 bg-emerald-50 text-emerald-700";
+                statusBadge.innerHTML = failedCount === 0 
+                    ? `<i class="ph-bold ph-party"></i> مبروك! أنت مؤهل للدخول (ناجح كلياً)`
+                    : `<i class="ph-bold ph-check-circle"></i> أنت مؤهل للدخول (مكمل بـ ${failedCount} مواد)`;
+            } else {
+                header.className = "pt-8 pb-6 px-6 text-center shrink-0 bg-gradient-to-b from-red-100 to-white";
+                iconWrap.className = "w-20 h-20 mx-auto rounded-[2rem] flex items-center justify-center mb-4 -rotate-3 shadow-xl bg-red-500 text-white shadow-red-500/40";
+                icon.className = "ph-fill ph-warning-octagon text-4xl";
+                
+                statusBadge.className = "inline-block px-5 py-2 rounded-xl text-sm font-black mt-2 border border-red-200 bg-red-50 text-red-700";
+                statusBadge.innerHTML = `<i class="ph-bold ph-x-circle"></i> غير مؤهل (راسب بـ ${failedCount} مواد - المسموح 3 فقط)`;
+            }
+
+            // إظهار التقرير مع حركة (Animation)
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('result-modal');
+            const content = document.getElementById('modal-content');
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        window.onload = buildUI;
+    </script>
+</body>
+</html>
